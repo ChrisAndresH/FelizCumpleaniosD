@@ -1,0 +1,1259 @@
+html {
+  overflow: hidden; 
+}
+
+body {
+  background-color: rgba(255, 182, 193, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/*Confeti Atras*/
+#canvas1 {
+  position: absolute; 
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/*Ajustamos para dejarlo en caida [contendor  de los objetos / mesa]*/
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.portaretrato-torta-caja {
+    display: grid;
+    grid-template-columns: 150px 274px 150px;
+    align-items: end;
+    justify-items: center;
+    column-gap: 0;
+    width: 574px;
+    position: relative;
+    bottom: 60px;
+    margin: 0 auto;
+}
+/* Mesa */
+.soporte {
+    position: relative;
+    width: 620px;
+    left: 0;
+    bottom: 60px;
+    height: 20px;
+    border-radius: 100px;
+    background-color: #4A4A4A;
+    margin: 0 auto;
+}
+
+.soporte::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 500px;
+    background-color: #4A4A4A;
+    left: 260px;
+    top: 18px;
+}
+
+.soporte::after {
+    content: "";
+    position: absolute;
+    background-color: rgba(255, 182, 193, 1);
+    width: 95px;
+    height: 500px;
+    border-radius: 30px 30px 0 0;
+    left: 201px;
+    top: 20px;
+    box-shadow: 125px 0 rgba(255, 182, 193, 1);
+}
+
+/*PortaRetrato*/
+.portaretrato {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marco {
+  width: 50px;
+  height: 50px;
+  padding: 5px;
+  background-color: #bb7d4e; 
+  border: 5px solid #8a5e3c; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.soporte-marco {
+  width: 50px;
+  height: 15px;
+  background-color: #8a5e3c; 
+  margin-top: -5px;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+
+/*Torta De Cumpleaños*/
+.torta-cumpleaños {
+    position: relative;
+    width: 274px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.torta {
+  position: absolute;
+  overflow: hidden;
+  width: 274px;
+  height: 140px;
+  background-color: #FDE8C8;
+  bottom: 0; /* pegada abajo del contenedor */
+  left: 0; /* centrada horizontalmente */
+  border-radius: 30px 30px 0 0;
+}
+
+.torta:before {
+  content: "";
+  position: absolute;
+  background-color: #ff9393;
+  width: 275px;
+  height: 15px;
+  top: 75px;
+  box-shadow: 0 30px #ff9393;
+}
+
+.torta:after {
+  content: "";
+  position: absolute;
+  background-color: #ff5959;
+  width: 275px;
+  height: 40px;
+}
+
+.chocolate {
+  position: absolute;
+  background-color: #ff5959;
+  width: 25px;
+  height: 45px;
+  top: 25px;
+  left: 0;
+  z-index: 1;
+  border-radius: 50px;
+  box-shadow: 25px 2px #FDE8C8, 50px -10px #ff5959, 
+              75px -5px #FDE8C8, 100px 3px #ff5959,
+              125px 0px #FDE8C8, 150px -5px #ff5959,
+              175px 3px #FDE8C8, 200px -5px #ff5959,
+              225px -10px #FDE8C8, 250px 4px #ff5959;
+}
+
+.vela {
+  position: absolute;
+  width: 15px;
+  height: 70px;
+  background-color: white;
+  bottom: 140px; /* encima de la torta */
+  left: calc(50% - 7.5px); /* centrada */
+  box-shadow: inset 0 -10px #FF6F61;
+}
+
+.vela:before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #FF6F61;
+  top: 10px;
+  box-shadow: 0 25px #FF6F61; 
+}
+
+.vela:after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background-color: black;
+  top: -15px;
+  left: 6px;
+}
+
+.llama {
+  position: absolute;
+  bottom: 210px; /* encima de la vela */
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 30px;
+  background: radial-gradient(ellipse at bottom, rgba(255, 255, 180, 1) 0%, rgba(255, 200, 0, 0.9) 50%, rgba(255, 120, 0, 0.6) 80%, transparent 100%);
+  border-radius: 50%;
+  filter: blur(0.5px);
+  animation: flama 0.15s infinite alternate ease-in-out;
+  opacity: 0.95;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+@keyframes flama {
+  from {
+    transform: scale(1, 1) translateY(0);
+    background: radial-gradient(ellipse at bottom, rgba(255, 255, 180, 1) 0%, rgba(255, 200, 0, 0.9) 50%, rgba(255, 120, 0, 0.6) 80%, transparent 100%);
+  }
+  50% {
+    transform: scale(1.1, 1.2) translateY(-2px);
+    background: radial-gradient(ellipse at bottom, rgba(255, 255, 200, 1) 0%, rgba(255, 170, 0, 0.85) 50%, rgba(255, 80, 0, 0.5) 80%, transparent 100%);
+  }
+  to {
+    transform: scale(0.9, 1.05) translateY(1px);
+    background: radial-gradient(ellipse at bottom, rgba(255, 250, 180, 1) 0%, rgba(255, 190, 0, 0.88) 50%, rgba(255, 90, 0, 0.55) 80%, transparent 100%);
+  }
+}
+
+/*Todo Oscuro*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: black;
+  opacity: 1;
+  z-index: 9999;
+  transition: opacity 1.5s ease;
+}
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes apagar {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0); opacity: 0; }
+}
+
+.caja-wrapper {
+    width: 150px;
+    height: 180px;
+    position: relative;
+    margin: 0;
+    flex-shrink: 0;
+    transform: scale(0.75);
+    transform-origin: center bottom;
+}
+
+.caja {
+  position: relative;
+  width: 150px;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Elementos de la caja */
+.cinta-de-regalo,
+.cinta-de-regalo-izquierda,
+.cinta-de-regalo-derecha,
+.cinta-de-regalo-centro,
+.regalos,
+.regalo-sombra,
+.regalo {
+  position: absolute;
+}
+
+.cinta-de-regalo {
+  bottom: 100px; /* ajustado para que quede encima */
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 23px;
+  animation: cinta 1.5s ease-in-out infinite;
+}
+
+.cinta-de-regalo-centro {
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  background-color: #d22d2d;
+}
+
+.cinta-de-regalo-izquierda,
+.cinta-de-regalo-derecha {
+  box-shadow: 0 0 0 8px #fe3f3f inset; 
+  top: 3.4px;
+  width: 45px;
+  height: 57px;
+  background-color: #d22d2d;
+}
+
+.cinta-de-regalo-izquierda {
+  border-radius: 17px 0 34px 11px / 17px 0 34px 40px;
+  right: calc(100% - 12px);
+  transform: rotate(35deg);
+  transform-origin: 100% 15%;
+}
+.cinta-de-regalo-izquierda::before {
+  background-color: #fe3f3f;
+  border-radius: inherit;
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 42%, 100% 12%, 100% 100%, 0 100%);
+}
+
+.cinta-de-regalo-derecha {
+  border-radius: 0 17px 11px 34px / 0 17px 40px 34px;
+  left: calc(100% - 12px);
+  transform: rotate(-35deg);
+  transform-origin: 0% 15%;
+}
+
+.cinta-de-regalo-derecha::before {
+  background-color: #fe3f3f;
+  border-radius: inherit;
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 12%, 100% 42%, 100% 100%, 0 100%);
+}
+
+/* Base de la caja */
+.regalos {
+  animation: base 1.5s ease-in-out infinite;
+  background: linear-gradient(#fe3f3f, #fe3f3f) 50% 50% / 32px 100% no-repeat, #e9e3e3;
+  border-radius: 16px;
+  bottom: 0;
+  left: calc(50% - 60.2px);
+  width: 120.4px;
+  height: 80px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.regalo {
+  animation: techo 1.5s ease-in-out infinite;
+  background: linear-gradient(#fe3f3f, #fe3f3f) 50% 50% / 32px 101% no-repeat, #efffee;
+  bottom: 77px;
+  left: calc(50% - 66.5px);
+  width: 133px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.regalo-sombra {
+  animation: sombra 1.5s ease-in-out infinite;
+  background-color: #00000010;
+  bottom: 77px;
+  left: calc(50% - 76.5px);
+  width: 133px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+/* Estrellas animadas */
+.icono-estrella {
+  position: absolute;
+  background-color: #fcff50;
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+}
+
+.estrella1 { animation: estrella1 1.5s ease-in-out infinite; animation-delay: calc(1.5s * 0.5);  bottom: 20px;  left: 120px; width: 28px; height: 28px; }
+.estrella2 { animation: estrella2 1.5s ease-in-out infinite; animation-delay: calc(1.5s * 0.125); top: 10px;   left: 100px; width: 28px; height: 28px; }
+.estrella3 { animation: estrella1 1.5s ease-in-out infinite; animation-delay: calc(1.5s * 0.25);  top: 60px;   left: 50px;  width: 20px; height: 20px; }
+.estrella4 { animation: estrella2 1.5s ease-in-out infinite; bottom: 5px;  left: 20px;  width: 28px; height: 28px; }
+.estrella5 { animation: estrella2 1.5s ease-in-out infinite; animation-delay: calc(1.5s * 0.375); top: 20px;   left: 20px;  width: 20px; height: 20px; }
+
+/*Animaciones Regalo*/
+@keyframes cinta {
+  from,
+  50% {
+    transform: translateY(0) rotate(0);
+  }
+  62.5% {
+    transform: translateY(75%) rotate(0);
+  }
+  68.75% {
+    transform: translateY(-37.5%) rotate(15deg);
+  }
+  75% {
+    transform: translateY(-150%) rotate(5deg);
+  }
+  87.5% {
+    transform: translateY(65%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes base {
+  from,
+  50% {
+    transform: translateY(0) scale(1, 1);
+  }
+  62.5% {
+    transform: translateY(4%) scale(1.12, 0.89);
+  }
+  75% {
+    transform: translateY(-11%) scale(0.92, 1.1);
+  }
+  87.5% {
+    transform: translateY(0%) scale(1.05, 0.9);
+  }
+  to {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes techo {
+  from,
+  50% {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+  62.5% {
+    animation-timing-function: ease-in;
+    transform: translateY(45%) scale(1.14, 0.95) rotate(0);
+  }
+  68.75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-22.5%) scale(1.05, 1.03) rotate(15deg);
+  }
+  75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-90%) scale(0.96, 1.1) rotate(5deg);
+  }
+  87.5% {
+    transform: translateY(30%) scale(1.12, 0.93) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+}
+
+@keyframes sombra {
+  from,
+  50% {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+  62.5% {
+    animation-timing-function: ease-in;
+    transform: translateY(10%) scale(1.14, 0.95) rotate(0);
+  }
+  68.75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-10%) scale(1.05, 1.03) rotate(15deg);
+  }
+  75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-30%) scale(0.96, 1.1) rotate(5deg);
+  }
+  87.5% {
+    transform: translateY(10%) scale(1.12, 0.93) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+}
+
+@keyframes estrella1 {
+  from {
+    transform: scale(0) rotate(0);
+  }
+  25% {
+    animation-timing-function: ease-out;
+    transform: scale(1) rotate(0.25turn);
+  }
+  50%,
+  to {
+    transform: scale(0) rotate(0.5turn);
+  }
+}
+
+@keyframes estrella2 {
+  from {
+    transform: scale(0) rotate(0);
+  }
+  25% {
+    animation-timing-function: ease-out;
+    transform: scale(1) rotate(-0.25turn);
+  }
+  50%,
+  to {
+    transform: scale(0) rotate(-0.5turn);
+  }
+}
+
+/*Mensaje*/
+.happy-birthday {
+    position: absolute;
+    top: -150px; /* Ajusta la distancia vertical desde la torta */
+    left: 20%;
+    transform: translateX(-50%);
+    font-family: 'Pacifico', cursive;
+    font-size: 40px;
+    color: #ff4d6d; 
+    user-select: none;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+    animation: flotar 2s ease-in-out infinite,
+               brillo 1.5s infinite;
+}
+
+/* Modal */
+.modal-carta {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-carta.activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/*Carta*/
+.carta {
+  background: linear-gradient(135deg, #ffeeee, #fbd5e4);
+  padding: 32px;
+  width: 400px;
+  max-width: 80%;
+  border-radius: 12px;
+  border: 3px solid #ffb6c1; 
+  box-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+  font-family: 'Georgia', serif;
+  position: relative;
+  animation: aparecer 0.8s ease;
+}
+
+.carta h2 {
+  font-family: cursive;
+  font-size: 28px;
+  color: #fd7e91; 
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.carta p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.carta .firma {
+  margin-top: 32px;
+  font-style: italic;
+  text-align: right;
+  color: #323232;
+}
+
+/* Animación de entrada */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animación flotante */
+@keyframes flotar {
+    from, to {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(0, -8px);
+    }
+}
+
+@keyframes brillo {
+  from, to {
+    text-shadow: 0 0 3px #fff, 0 0 6px #ff4d6d, 0 0 9px #ff4d6d;
+  }
+  50% {
+    text-shadow: 0 0 6px #fff, 0 0 12px #ff4d6d, 0 0 18px #ff4d6d;
+  }
+}
+
+/*Confeti Delante*/
+#canvas2 {
+  position: absolute; 
+  top: 0;
+  left: 0;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   DISEÑO SUPERIOR DE CUMPLEAÑOS
+========================================== */
+
+:root {
+    --color-black: #333;
+    --color-white: #fff;
+    --color-text-pink: #ff8fab;
+    --color-heart: #ff477e;
+}
+
+/* Contenedor superior */
+.content {
+    width: 1100px;
+    height: 480px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    box-sizing: border-box;
+    gap: 100px;
+    z-index: 2;
+}
+
+.content .left,
+.content .right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.content .left {
+    width: 45%;
+    flex-shrink: 0;
+}
+
+.content .right {
+    width: 55%;
+    flex-shrink: 0;
+}
+
+/* TÍTULO */
+
+.title {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: "Titan One", sans-serif;
+    font-size: 2.5rem;
+    flex-direction: column;
+    perspective: 1000px;
+}
+
+.title .happy,
+.title .birthday {
+    position: relative;
+    text-shadow:
+        4px 4px var(--color-black),
+        -4px 4px var(--color-black),
+        4px -4px var(--color-black),
+        -4px -4px var(--color-black),
+        4px 8px 0 var(--color-black);
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.title .happy {
+    color: var(--color-white);
+}
+
+.title .birthday {
+    color: var(--color-text-pink);
+}
+
+.title .happy span,
+.title .birthday span {
+    transform: translateY(50px);
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes txtTranslateY {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* GORRITO */
+
+/* GORRITO */
+.title .hat {
+    position: absolute;
+    right: 45px;
+    top: -450px;
+    transform: rotate(-40deg);
+    z-index: -1;
+}
+
+.title .hat img {
+    width: 130px;
+}
+
+/* GLOBOS */
+.right .balloon_one {
+    position: absolute;
+    top: -70px;
+    left: -70px;
+}
+
+.right .balloon_two {
+    position: absolute;
+    top: 170px;
+    right: -65px;
+    z-index: -1;
+    transform: rotate(10deg);
+}
+
+@keyframes topHat {
+    20%, 30% {
+        top: -65px;
+        transform-origin: left;
+        transform: rotate(-40deg);
+    }
+
+    35%, 100% {
+        top: -65px;
+        transform: rotate(0deg);
+    }
+}
+
+/* FECHA */
+
+.date__of__birth {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--color-text-pink);
+    border: 3px solid var(--color-black);
+    border-radius: 50px;
+    margin-top: 20px;
+    font-family: "Sriracha", cursive;
+    position: relative;
+    transform: translateY(-100px);
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    overflow: hidden;
+}
+
+@keyframes dateOfBirth {
+    20%, 40% {
+        width: 0;
+        height: 0;
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    45% {
+        width: 300px;
+        height: 0;
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    50%, 100% {
+        width: 300px;
+        height: 50px;
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.date__of__birth span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* FOTOGRAFÍA */
+
+.right .box__account {
+    position: relative;
+    transform: translateY(700px);
+}
+
+@keyframes topBoxImage {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.content .right .image {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border: 6px solid var(--color-black);
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+
+.content .right .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* NOMBRE */
+
+.name {
+    position: absolute;
+    padding: 8px 25px;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 3px solid var(--color-black);
+    background-color: var(--color-text-pink);
+    border-radius: 50px;
+    font-family: 'Dancing Script', cursive;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.name span {
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+/* GLOBOS */
+
+.right .balloon_one,
+.right .balloon_two {
+    position: absolute;
+    font-size: 65px;
+    z-index: 2;
+}
+
+/* Globo izquierdo */
+.right .balloon_one {
+    position: absolute;
+    top: -50px;
+    left: -110px;
+    animation: balloon1 2s infinite linear;
+}
+
+/* Globo derecho */
+.right .balloon_two {
+    position: absolute;
+    top: 170px;
+    right: -105px;
+    z-index: -1;
+    transform: rotate(10deg);
+    animation: balloon2 2s infinite linear;
+}
+
+@keyframes balloon1 {
+    0%, 50%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(8deg);
+    }
+
+    75% {
+        transform: rotate(-8deg);
+    }
+}
+
+@keyframes balloon2 {
+    0%, 50%, 100% {
+        transform: rotate(10deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    75% {
+        transform: rotate(15deg);
+    }
+}
+
+/* CÍRCULO GIRATORIO */
+
+.cricle {
+    position: absolute;
+    top: 20px;
+    right: -120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+}
+
+.text__cricle {
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-text-pink);
+    border-radius: 50%;
+    border: 5px solid var(--color-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes scaleCricle {
+    0% {
+        transform: scale(0);
+    }
+
+    10% {
+        transform: scale(1.3);
+    }
+
+    20% {
+        transform: scale(.7);
+    }
+
+    30%, 100% {
+        transform: scale(1);
+    }
+}
+
+.text__cricle span {
+    top: 0;
+    left: 50%;
+    position: absolute;
+    color: var(--color-black);
+    transform: rotate(calc(var(--i) * 24deg));
+    transform-origin: 0 45px;
+    font-family: "Titan One", sans-serif;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+}
+
+@keyframes rotateCricle {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.text__cricle span {
+    top: 0;
+    left: 50%;
+    position: absolute;
+    color: var(--color-black);
+    transform: rotate(calc(var(--i) * 24deg));
+    transform-origin: 0 45px;
+    font-family: "Sriracha", cursive;
+    font-size: .7rem;
+}
+
+.fa-heart {
+    color: var(--color-heart);
+    filter: drop-shadow(0 0 3px var(--color-heart));
+    animation: scaleHeart 1s infinite linear;
+}
+
+.cricle .fa-heart {
+    position: absolute;
+    transform: scale(.85);
+}
+
+@keyframes scaleHeart {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 950px) {
+    .content {
+        width: 95%;
+    }
+
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .content .right .image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .cricle {
+        right: -15px;
+    }
+}
+
+.flag__birthday{
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-400px);
+    animation: translateYFlag 1.5s 2s forwards;
+}
+@keyframes translateYFlag{
+    to{
+        transform: translateY(-10px);
+    }
+}
+.flag__birthday .flag__left{
+    transform: rotate(-10deg) translate(-420px,-65px);
+}
+.flag__birthday .flag__right{
+    transform: rotate(10deg) translate(420px,-65px) scaleX(-1);
+}
+
+/* ==========================================
+   ACTIVACIÓN DEL DISEÑO CON LA SORPRESA
+========================================== */
+
+/* El diseño permanece oculto al cargar */
+.contenido-sorpresa {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Se muestra al activar la sorpresa */
+.contenido-sorpresa.mostrar {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Letras del título */
+.contenido-sorpresa.mostrar .title .happy span,
+.contenido-sorpresa.mostrar .title .birthday span {
+    animation: txtTranslateY 0.5s var(--t) forwards;
+}
+
+/* Gorrito */
+.contenido-sorpresa.mostrar .title .hat {
+    animation: topHat 4s 7s forwards ease;
+}
+
+/* Fecha */
+.contenido-sorpresa.mostrar .date__of__birth {
+    animation: dateOfBirth 5s 9s forwards;
+}
+
+/* Fotografía */
+.contenido-sorpresa.mostrar .right .box__account {
+    animation: topBoxImage 8s 7s forwards ease-in;
+}
+
+/* Globos */
+.contenido-sorpresa.mostrar .right .balloon_one {
+    animation: balloon1 2s infinite linear;
+}
+
+.contenido-sorpresa.mostrar .right .balloon_two {
+    animation: balloon2 2s infinite linear;
+}
+
+/* Círculo */
+.contenido-sorpresa.mostrar .cricle {
+    animation: scaleCricle 3s 15s forwards ease-in-out;
+}
+
+/* Giro del texto circular */
+.contenido-sorpresa.mostrar .text__cricle {
+    animation: rotateCricle 5s linear infinite;
+}
+
+/* Corazones */
+.contenido-sorpresa.mostrar .fa-heart {
+    animation: scaleHeart 1s infinite linear;
+}
+
+.modal-carta {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s ease;
+}
+
+.modal-carta.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Contenedor */
+.contenido-carta {
+    width: 90%;
+    max-width: 430px;
+    transform: scale(.7);
+    transition: .4s ease;
+}
+
+.modal-carta.activo .contenido-carta {
+    transform: scale(1);
+}
+
+/* Tarjeta */
+.carta {
+    background: #fff0f5;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .3);
+    overflow: hidden;
+}
+
+/* Recuerdos */
+.recuerdo {
+    display: none;
+    animation: aparecerRecuerdo .4s ease;
+}
+
+.recuerdo.activo {
+    display: block;
+}
+
+.recuerdo img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid #ff8fab;
+}
+
+/* Texto debajo de la imagen */
+.texto-recuerdo {
+    text-align: center;
+    padding: 15px 5px 5px;
+    color: #333;
+}
+
+.texto-recuerdo h2 {
+    color: #ff477e;
+    font-family: "Dancing Script", cursive;
+    font-size: 27px;
+    margin: 5px 0 12px;
+}
+
+.texto-recuerdo p {
+    font-family: "Sriracha", cursive;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Navegación */
+.navegacion-recuerdos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.navegacion-recuerdos button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #ff477e;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.navegacion-recuerdos button:hover {
+    background: #e72e67;
+    transform: scale(1.1);
+}
+
+#contadorRecuerdos {
+    font-family: "Sriracha", cursive;
+    font-size: 15px;
+    color: #555;
+}
+
+@keyframes aparecerRecuerdo {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .contenido-carta {
+        width: 92%;
+    }
+
+    .recuerdo img {
+        height: 220px;
+    }
+
+    .texto-recuerdo h2 {
+        font-size: 23px;
+    }
+}
+
+.sobre-flotante {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ff8fab;
+    color: white;
+    font-size: 35px;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    transition: transform .3s ease, background .3s ease;
+    animation: flotarSobre 2s ease-in-out infinite;
+}
+
+.sobre-flotante:hover {
+    background: #ff477e;
+    transform: scale(1.15);
+}
+
+@keyframes flotarSobre {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
